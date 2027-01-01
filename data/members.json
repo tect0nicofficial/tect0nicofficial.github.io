@@ -10,68 +10,68 @@
     {
       "bloodGroup": "A+",
       "department": "Executive",
-      "id": "CEO001",
+      "id": "TE-001",
       "issuedDate": "2026",
       "name": "Kazi Ahammad Ullah",
-      "photo": "assets/photos/ceo001.webp",
+      "photo": "assets/photos/te-001.webp",
       "portfolioUrl": null,
       "role": "Co-Founder & CEO, Tectonic",
       "secondaryTitle": null,
       "status": "active",
       "validUntil": null,
-      "pdf417": "assets/pdf417/ceo001.png",
-      "cardPhoto": "assets/photos/ceo001-card.jpg",
-      "qr": "assets/qr/ceo001.png"
+      "pdf417": "assets/pdf417/te-001.png",
+      "cardPhoto": "assets/photos/te-001-card.jpg",
+      "qr": "assets/qr/te-001.png"
     },
     {
       "bloodGroup": "AB+",
       "department": "Executive",
-      "id": "CMO001",
+      "id": "TE-002",
       "issuedDate": "2026",
       "name": "Md. Tahmidul Alam Ahad",
-      "photo": "assets/photos/cmo001.webp",
+      "photo": "assets/photos/te-002.webp",
       "portfolioUrl": null,
       "role": "Co-Founder & CMO, Tectonic",
       "secondaryTitle": "Backend Developer · CEO, আরোহণ",
       "status": "active",
       "validUntil": null,
-      "pdf417": "assets/pdf417/cmo001.png",
-      "qr": "assets/qr/cmo001.png"
+      "pdf417": "assets/pdf417/te-002.png",
+      "qr": "assets/qr/te-002.png"
     },
     {
       "bloodGroup": null,
       "department": "Executive",
-      "id": "COO001",
+      "id": "TE-003",
       "issuedDate": "2026",
       "name": "Alahi Majnur Osama",
-      "photo": "assets/photos/coo001.webp",
+      "photo": "assets/photos/te-003.webp",
       "portfolioUrl": null,
       "role": "Co-Founder & COO, Tectonic",
       "secondaryTitle": null,
       "status": "active",
       "validUntil": null,
-      "pdf417": "assets/pdf417/coo001.png",
-      "qr": "assets/qr/coo001.png"
+      "pdf417": "assets/pdf417/te-003.png",
+      "qr": "assets/qr/te-003.png"
     },
     {
       "bloodGroup": null,
       "department": "Executive",
-      "id": "CTO001",
+      "id": "TE-004",
       "issuedDate": "2026",
       "name": "Tajwar Saiyeed Abid",
-      "photo": "assets/photos/cto001.webp",
+      "photo": "assets/photos/te-004.webp",
       "portfolioUrl": null,
       "role": "Co-Founder & CTO, Tectonic",
       "secondaryTitle": null,
       "status": "active",
       "validUntil": null,
-      "pdf417": "assets/pdf417/cto001.png",
-      "qr": "assets/qr/cto001.png"
+      "pdf417": "assets/pdf417/te-004.png",
+      "qr": "assets/qr/te-004.png"
     },
     {
       "bloodGroup": null,
       "department": "Management",
-      "id": "CM001",
+      "id": "TM-001",
       "issuedDate": "2026",
       "name": "Sample Manager",
       "photo": null,
@@ -80,8 +80,8 @@
       "secondaryTitle": null,
       "status": "active",
       "validUntil": null,
-      "pdf417": "assets/pdf417/cm001.png",
-      "qr": "assets/qr/cm001.png"
+      "pdf417": "assets/pdf417/tm-001.png",
+      "qr": "assets/qr/tm-001.png"
     }
   ]
 }
