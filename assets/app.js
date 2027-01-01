@@ -45,11 +45,11 @@ function statusMeta(st){
  if(st==="active")return{label:"Active",cls:"",seal:"",icon:ICON.shield,head:"Verified Profile"};
  if(st==="suspended")return{label:"Suspended",cls:"warn",seal:"warn",icon:ICON.alert,head:"Suspended Identity"};
  if(st==="expired")return{label:"Expired",cls:"warn",seal:"warn",icon:ICON.alert,head:"Expired Identity"};
- return{label:"Not Verified",cls:"bad",seal:"bad",icon:ICON.shieldOff,head:"Not Verified"};
+ return{label:"Unverified",cls:"bad",seal:"bad",icon:ICON.shieldOff,head:"Unverified"};
 }
 function render(m,cfg){
+ if(!m){document.body.classList.add("invalid");actions.innerHTML="";if(switcher)switcher.innerHTML="";cardBox.innerHTML='<div class="unverified"><div class="cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><h1>Unverified</h1><p>'+esc(id||"—")+'</p></div>';return}
  var st=m?statusMeta(m.status):statusMeta("invalid");
- var now=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
  var photo=m&&m.photo?'<img class="photo" src="'+ROOT+esc(m.photo)+'" alt="'+esc(m.name)+'">'
    :'<div class="medallion" aria-hidden="true">'+esc(m?initials(m.name):"?")+'</div>';
  var rows="";
@@ -62,25 +62,24 @@ function render(m,cfg){
  cardBox.innerHTML=
  '<article class="card"><div class="mono" aria-hidden="true">Tectonic</div>'+
  '<div class="card-top"><div class="verified"><div class="seal '+st.seal+'">'+st.icon+'</div>'+
- '<div><b>'+esc(st.head)+'</b><span>'+(m&&m.status==="active"?"Verified just now · "+now:"Checked just now · "+now)+'</span></div></div>'+
+ '<div><b>'+esc(st.head)+'</b></div></div>'+
  '<span class="status-pill '+st.cls+'">'+esc(st.label)+'</span></div>'+
  '<div class="person">'+photo+'<div><h2>'+esc(m?m.name:"Unknown ID")+'</h2>'+
  (m?'<p class="role">'+esc(m.role)+'</p>'+(m.secondaryTitle?'<p class="secondary">'+esc(m.secondaryTitle)+"</p>":"")
-   :'<p class="secondary">ID "'+esc(id||"—")+'" does not match any Tectonic identity record.</p>')+
+   :'<p class="secondary">'+esc(id||"—")+'</p>')+
  '</div></div>'+rows+
- '<p class="issued">This ID card is issued by Tectonic.</p>'+
- (m&&m.pdf417?'<div class="pdf417-row"><div class="pdf417-meta"><b>Scan to verify</b><span>'+esc(m.id)+'</span></div><img src="'+ROOT+esc(m.pdf417)+'" alt="PDF417 barcode to verify '+esc(m.id)+'"><small>tect0nicofficial.github.io/verify/'+esc(m.id)+'/</small></div>':"")+
+ (m&&m.pdf417?'<div class="pdf417-row"><div class="pdf417-meta"><span>'+esc(m.id)+'</span></div><img src="'+ROOT+esc(m.pdf417)+'" alt="PDF417 · '+esc(m.id)+'"></div>':"")+
  '</article>';
  var pf=m&&m.portfolioUrl;
  actions.innerHTML=
-  (pf?'<a class="btn primary" href="'+esc(pf)+'" target="_blank" rel="noopener">View Portfolio '+ICON.ext+"</a>"
-     :'<button class="btn primary" disabled>View Portfolio</button>')+
-  '<a class="btn" href="'+esc(cfg.officialWebsite||"#")+'" target="_blank" rel="noopener">Tectonic Website '+ICON.ext+"</a>"+
+  (pf?'<a class="btn primary" href="'+esc(pf)+'" target="_blank" rel="noopener">Portfolio '+ICON.ext+"</a>"
+     :'<button class="btn primary" disabled>Portfolio</button>')+
+  '<a class="btn" href="'+esc(cfg.officialWebsite||"#")+'" target="_blank" rel="noopener">Website '+ICON.ext+"</a>"+
   '<a class="btn" href="mailto:'+esc(cfg.supportEmail||"")+'">'+ICON.mail+" "+esc(cfg.supportEmail||"Email")+"</a>"+
   '<button class="btn" id="share-btn">'+ICON.share+' Share</button>'+
-  '<button class="btn wide" id="copy-btn">'+ICON.copy+' Copy verification link</button>';
+  '<button class="btn wide" id="copy-btn">'+ICON.copy+' Copy Link</button>';
  var copyBtn=document.getElementById("copy-btn");
- function copied(){copyBtn.innerHTML=ICON.check+" Link copied";setTimeout(function(){copyBtn.innerHTML=ICON.copy+" Copy verification link"},2000)}
+ function copied(){copyBtn.innerHTML=ICON.check+" Copied";setTimeout(function(){copyBtn.innerHTML=ICON.copy+" Copy Link"},2000)}
  var canon=m?("https://tect0nicofficial.github.io/verify/"+m.id+"/"):location.href;
  copyBtn.addEventListener("click",function(){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(canon).then(copied).catch(copied);
@@ -106,20 +105,22 @@ loadData(ROOT).then(function(d){
  var m=(d.members||[]).filter(function(x){return x.id===id})[0]||null;
  render(m,cfg);
  if(cfg.sample)renderSwitcher(d.members||[]);
- document.title=m?m.name+" — Tectonic Verified Identity":"Not Verified — Tectonic";
+ document.title=m?m.name+" — Tectonic Verified Identity":"Unverified";
  /* tick only for a real, active identity */
  var ok=m&&m.status==="active";
  intro.querySelector(".tick-check").style.display=ok?"":"none";
  intro.querySelector(".tick-x").style.display=ok?"none":"";
- intro.querySelector("p").textContent=ok?"Verified":(m?statusMeta(m.status).label:"Not Verified");
+ intro.querySelector("p").textContent=ok?"Verified":(m?statusMeta(m.status).label:"Unverified");
  if(reduced){finish();return}
  intro.classList.add("play");
  var wait=Math.max(0,1500-(Date.now()-started));
  setTimeout(function(){if(!skipped)finish()},wait);
 }).catch(function(){
  render(null,{});
+ document.title="Unverified";
  intro.querySelector(".tick-check").style.display="none";
- intro.querySelector("p").textContent="Not Verified";
+ intro.querySelector(".tick-x").style.display="";
+ intro.querySelector("p").textContent="Unverified";
  if(reduced){finish();return}
  intro.classList.add("play");
  setTimeout(function(){if(!skipped)finish()},1100);
